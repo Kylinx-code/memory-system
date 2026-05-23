@@ -6,7 +6,7 @@ from config import KNOWLEDGE_DIR
 def generate_id() -> str:
     return f"k-{datetime.now(timezone.utc).strftime('%Y%m%d')}-{uuid.uuid4().hex[:4]}"
 
-def note_frontmatter(id: str, title: str, tags: list[str], source: str = "conversation", confidence: float = 0.5) -> str:
+def note_frontmatter(id: str, title: str, tags: list, source: str = "conversation", confidence: float = 0.5) -> str:
     tags_str = ", ".join(tags)
     return f"""---
 id: {id}
@@ -19,7 +19,7 @@ status: learning
 ---
 """
 
-def note_template(id: str, title: str, tags: list[str], core: str, details: list[str], understanding: str, links: list[str]) -> str:
+def note_template(id: str, title: str, tags: list, core: str, details: list, understanding: str, links: list) -> str:
     fm = note_frontmatter(id, title, tags)
     details_md = "\n".join(f"- {d}" for d in details) if details else ""
     links_md = "\n".join(f"- [[{l}]]" for l in links) if links else ""
